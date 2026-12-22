@@ -52,6 +52,8 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version: 24
+      # npm stage publish needs npm 11.15.0 or later
+      - run: npm install -g npm@^11.15.0
       - run: bun install --frozen-lockfile
       - name: 🔨 Build
         run: bun run build

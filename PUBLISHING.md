@@ -19,6 +19,16 @@ This package uses [semantic-release](https://github.com/semantic-release/semanti
 
 Publishing uses [npm trusted publishing](https://docs.npmjs.com/trusted-publishers) (OIDC): no npm token is stored in the repository, and every release gets a provenance attestation.
 
+Releases are [staged](https://docs.npmjs.com/cli/v11/commands/npm-stage/), not published directly: semantic-release computes the version, tags it and creates the GitHub release, then runs `npm stage publish` with the dist-tag of the channel (`latest` on `main`, `rc` on `rc`, ...). The version reaches npm only once a maintainer approves it with 2FA:
+
+```bash
+npm stage list @mrbatista/codice-fiscale-ts   # find the stage id
+npm stage approve <stage-id>                  # publish it (asks for 2FA)
+npm stage reject <stage-id>                   # or discard it
+```
+
+A rejected version stays tagged on GitHub: to release it again, delete its tag and GitHub release, then re-run the workflow.
+
 To configure it (one time only):
 
 1. Log in to https://www.npmjs.com/ and open the `@mrbatista/codice-fiscale-ts` package settings
@@ -26,9 +36,10 @@ To configure it (one time only):
    - Organization or user: `mrbatista`
    - Repository: `codice-fiscale-ts`
    - Workflow filename: `codice-fiscale-ts.yml`
+   - Allowed actions: `npm stage publish` only (leave direct publishing and dist-tag management off)
 3. Optionally, under "Publishing access", require 2FA and disallow tokens
 
-The weekly municipalities update doesn't publish by itself: after pushing new data it dispatches `codice-fiscale-ts.yml`, so that workflow is the only one that needs to be trusted. The workflows already request the `id-token: write` permission needed for OIDC. `GITHUB_TOKEN` is provided automatically by GitHub Actions.
+The weekly municipalities update doesn't publish by itself: after pushing new data it dispatches `codice-fiscale-ts.yml`, so that workflow is the only one that needs to be trusted. Its releases are staged too, and wait for approval like any other. The workflows already request the `id-token: write` permission needed for OIDC. `GITHUB_TOKEN` is provided automatically by GitHub Actions.
 
 ## Commit Message Format
 

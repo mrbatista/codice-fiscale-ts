@@ -44,7 +44,7 @@ tsdown (Rolldown) bundles `src/index.ts` to ESM (`.mjs`) and CJS (`.cjs`), minif
 
 ## Release
 
-semantic-release runs in `.github/workflows/codice-fiscale-ts.yml` on Node 24, publishing via npm trusted publishing (OIDC, no token). It is the only workflow allowed to publish: `update-municipalities.yml` pushes new data and then dispatches it.
+semantic-release runs in `.github/workflows/codice-fiscale-ts.yml` on Node 24, via npm trusted publishing (OIDC, no token). It doesn't publish directly: `@semantic-release/npm` only sets the version (`npmPublish: false`) and `@semantic-release/exec` runs `npm stage publish`; a maintainer then approves the staged version with `npm stage approve` and 2FA (see `PUBLISHING.md`). It is the only workflow allowed to publish: `update-municipalities.yml` pushes new data and then dispatches it.
 
 ## Conventions
 
