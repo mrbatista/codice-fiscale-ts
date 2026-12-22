@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-A TypeScript library to calculate, validate, and decode Italian Fiscal Codes (Codice Fiscale). Published to npm as `codice-fiscale-ts`, shipped as dual CJS/ESM with tree-shaking. The headline feature is auto-updated municipality data sourced from ISTAT (current municipalities) and the ANPR archive (suppressed municipalities and former names).
+A TypeScript library to calculate, validate, and decode Italian Fiscal Codes (Codice Fiscale). Published to npm as `@mrbatista/codice-fiscale-ts`, shipped as dual CJS/ESM with tree-shaking. The headline feature is auto-updated municipality data sourced from ISTAT (current municipalities) and the ANPR archive (suppressed municipalities and former names).
 
 ## Commands
 

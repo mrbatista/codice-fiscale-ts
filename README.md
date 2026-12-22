@@ -1,6 +1,8 @@
-# codice-fiscale-ts
+# @mrbatista/codice-fiscale-ts
 
 A TypeScript library for calculating, validating, and decoding Italian fiscal codes (codice fiscale).
+
+It is a fork of [codice-fiscale-ts](https://github.com/alessandroamella/codice-fiscale-ts) by Alessandro Amella, which adds suppressed foreign countries and identifies the birth place by its cadastral code.
 
 Try it in the [live demo](https://cf.bitrey.it).
 
@@ -29,13 +31,13 @@ Other differences:
 ## Installation
 
 ```bash
-npm install codice-fiscale-ts
+npm install @mrbatista/codice-fiscale-ts
 # or
-yarn add codice-fiscale-ts
+yarn add @mrbatista/codice-fiscale-ts
 # or
-pnpm add codice-fiscale-ts
+pnpm add @mrbatista/codice-fiscale-ts
 # or
-bun add codice-fiscale-ts
+bun add @mrbatista/codice-fiscale-ts
 ```
 
 ## Usage
@@ -43,7 +45,7 @@ bun add codice-fiscale-ts
 ### Calculating a fiscal code
 
 ```typescript
-import { calculateFiscalCode, type Person } from "codice-fiscale-ts";
+import { calculateFiscalCode, type Person } from "@mrbatista/codice-fiscale-ts";
 
 const person: Person = {
   firstName: "Mario",
@@ -60,7 +62,7 @@ console.log(fiscalCode); // RSSMRA90A01H501W
 The birth place is always given by its cadastral code. To start from the name of a municipality or the ISO Alpha2 code of a country, convert it first:
 
 ```typescript
-import { getCountryCode, getMunicipalCodeFromPlace } from "codice-fiscale-ts";
+import { getCountryCode, getMunicipalCodeFromPlace } from "@mrbatista/codice-fiscale-ts";
 
 await getMunicipalCodeFromPlace("Roma"); // "H501"
 await getMunicipalCodeFromPlace("Peglio", "PU"); // the province disambiguates homonyms
@@ -81,7 +83,7 @@ await calculateFiscalCode({ ...person, birthDate: "1950-03-10", cadastralCode: "
 ### Validating a fiscal code
 
 ```typescript
-import { isValidFiscalCode } from "codice-fiscale-ts";
+import { isValidFiscalCode } from "@mrbatista/codice-fiscale-ts";
 
 const isValid = isValidFiscalCode("RSSMRA90A01H501W");
 console.log(isValid); // true
@@ -90,7 +92,7 @@ console.log(isValid); // true
 ### Decoding a fiscal code
 
 ```typescript
-import { decodeFiscalCode } from "codice-fiscale-ts";
+import { decodeFiscalCode } from "@mrbatista/codice-fiscale-ts";
 
 const decodedData = await decodeFiscalCode("RSSMRA90A01H501W");
 console.log(decodedData);

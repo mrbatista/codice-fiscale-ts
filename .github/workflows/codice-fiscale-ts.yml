@@ -4,14 +4,13 @@ on:
   push:
     branches:
       - main
-      - master
       - next
+      - rc
       - beta
       - alpha
   pull_request:
     branches:
       - main
-      - master
   # Dispatched by update-municipalities.yml after pushing new data, so that
   # every release goes through this workflow (the npm trusted publisher)
   workflow_dispatch:

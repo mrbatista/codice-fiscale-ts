@@ -1,5 +1,5 @@
 {
-  "name": "codice-fiscale-ts",
+  "name": "@mrbatista/codice-fiscale-ts",
   "version": "0.0.0-development",
   "description": "A TypeScript library for calculating, validating, and decoding Italian Fiscal Codes (Codice Fiscale)",
   "type": "module",
@@ -24,14 +24,17 @@
   ],
   "sideEffects": false,
   "license": "MIT",
-  "author": "Alessandro Amella",
-  "homepage": "https://github.com/alessandroamella/codice-fiscale-ts#readme",
+  "author": "Matteo Padovano",
+  "contributors": [
+    "Alessandro Amella"
+  ],
+  "homepage": "https://github.com/mrbatista/codice-fiscale-ts#readme",
   "bugs": {
-    "url": "https://github.com/alessandroamella/codice-fiscale-ts/issues"
+    "url": "https://github.com/mrbatista/codice-fiscale-ts/issues"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/alessandroamella/codice-fiscale-ts.git"
+    "url": "git+https://github.com/mrbatista/codice-fiscale-ts.git"
   },
   "keywords": [
     "codice-fiscale",

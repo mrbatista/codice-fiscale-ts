@@ -21,9 +21,9 @@ Publishing uses [npm trusted publishing](https://docs.npmjs.com/trusted-publishe
 
 To configure it (one time only):
 
-1. Log in to https://www.npmjs.com/ and open the `codice-fiscale-ts` package settings
+1. Log in to https://www.npmjs.com/ and open the `@mrbatista/codice-fiscale-ts` package settings
 2. Under "Trusted Publisher", choose **GitHub Actions** and fill in:
-   - Organization or user: `alessandroamella`
+   - Organization or user: `mrbatista`
    - Repository: `codice-fiscale-ts`
    - Workflow filename: `codice-fiscale-ts.yml`
 3. Optionally, under "Publishing access", require 2FA and disallow tokens
